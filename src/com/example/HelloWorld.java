@@ -17,8 +17,8 @@ public class HelloWorld {
     private static final String DB_URL = "jdbc:mysql://prod-db.internal:3306/users";
     private static final String DB_USER = "admin";
     private static final String DB_PASSWORD = "SuperSecret123!";
-    private static final String API_KEY = "sk-live-4f3c2b1a0d9e8f7c6b5a4d3e2f1a0b9c";
-    private static final String AWS_SECRET_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY";
+    private static final String API_KEY = System.getProperty("helloworld.apiKey", "");
+    private static final String AWS_SECRET_KEY = System.getProperty("helloworld.awsSecretKey", "");
 
     public static void main(String[] args) throws Exception {
         String userInput = args.length > 0 ? args[0] : "admin";
