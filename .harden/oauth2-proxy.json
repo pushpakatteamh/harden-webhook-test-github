@@ -1,0 +1,9 @@
+{
+  "auth": {
+    "oauth": {
+      "pkce_required": true,
+      "state_validation": true,
+      "token_lifetime_seconds": 3600
+    }
+  }
+}
