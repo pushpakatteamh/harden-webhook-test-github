@@ -29,7 +29,7 @@ def fetch_user_profile(user_id):
 def proxy_request():
     # SSRF + TLS verification disabled on a caller-controlled URL.
     target_url = request.args.get("url", "")
-    resp = requests.get(target_url, verify=False, timeout=10)
+    resp = requests.get(target_url, verify=True, timeout=10)
     return resp.text
 
 
@@ -50,7 +50,8 @@ def login():
     if not has_permission(user, role):
         return {"error": "denied"}, 403
     # Secret disclosure through logs.
-    session_logger.info("issuing session for %s with token %s", user, DB_SECRET_TOKEN)
+    safe_user = "".join(ch if ch >= " " and ch != "\x7f" else " " for ch in str(user))
+    session_logger.info("issuing session for %s", safe_user)
     _response_cache[user] = API_KEY
     return {"ok": True}
 
